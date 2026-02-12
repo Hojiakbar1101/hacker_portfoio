@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movrex - Elite Hacker & Security Specialist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0fff50;
+            --secondary: #ff2d55;
+            --accent: #00e5ff;
+            --purple: #b24bf3;
+            --orange: #ff6b35;
+            --bg-dark: #0d1117;
+            --bg-darker: #010409;
+            --bg-card: #161b22;
+            --text-light: #f0f6fc;
+            --text-dim: #7d8590;
+            --border-subtle: #30363d;
+            --glow-green: 0 0 30px rgba(15, 255, 80, 0.6);
+            --glow-red: 0 0 30px rgba(255, 45, 85, 0.6);
+            --glow-purple: 0 0 30px rgba(178, 75, 243, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-darker);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.light-mode {
+            --primary: #00cc44;
+            --secondary: #e63946;
+            --accent: #00b4d8;
+            --purple: #9d4edd;
+            --orange: #ff6b35;
+            --bg-dark: #f6f8fa;
+            --bg-darker: #ffffff;
+            --bg-card: #ffffff;
+            --text-light: #0d1117;
+            --text-dim: #57606a;
+            --border-subtle: #d0d7de;
+        }
+
+        /* Matrix Rain Background */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        /* Scanline Effect */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 255, 65, 0.02) 51%
+            );
+            background-size: 100% 4px;
+            z-index: 1;
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            background: rgba(1, 4, 9, 0.95);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 30px rgba(15, 255, 80, 0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: var(--glow-green);
+            letter-spacing: 3px;
+            animation: glitchLogo 5s infinite;
+        }
+
+        @keyframes glitchLogo {
+            0%, 90%, 100% { transform: translate(0); }
+            91% { transform: translate(-2px, 2px); }
+            92% { transform: translate(2px, -2px); }
+            93% { transform: translate(-2px, -2px); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+            box-shadow: var(--glow-green);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--primary);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+            z-index: -1;
+        }
+
+        .theme-toggle:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .theme-toggle:hover {
+            color: var(--bg-darker);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: all 0.3s;
+            box-shadow: var(--glow-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 5% 0;
+            z-index: 2;
+            perspective: 1000px;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glitch-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: var(--glow-green);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            animation: glitch 1s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% {
+                transform: translate(0);
+                text-shadow: var(--glow-green);
+            }
+            20% {
+                transform: translate(-5px, 5px);
+                text-shadow: -5px 5px 0 var(--secondary), 5px -5px 0 var(--accent);
+            }
+            40% {
+                transform: translate(5px, -5px);
+                text-shadow: 5px -5px 0 var(--secondary), -5px 5px 0 var(--accent);
+            }
+            60% {
+                transform: translate(-5px, -5px);
+                text-shadow: -5px -5px 0 var(--secondary), 5px 5px 0 var(--accent);
+            }
+            80% {
+                transform: translate(5px, 5px);
+                text-shadow: 5px 5px 0 var(--secondary), -5px -5px 0 var(--accent);
+            }
+        }
+
+        .subtitle {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .typing-text {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: clamp(1rem, 2.5vw, 1.8rem);
+            color: var(--primary);
+            margin-bottom: 3rem;
+            overflow: hidden;
+            border-right: 3px solid var(--primary);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40) 1s forwards, blink 0.7s infinite;
+            display: inline-block;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .profile-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 3rem auto;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(10deg); }
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            box-shadow: 
+                0 0 40px var(--primary),
+                0 0 80px rgba(15, 255, 80, 0.4),
+                inset 0 0 30px rgba(15, 255, 80, 0.2);
+            object-fit: cover;
+            filter: contrast(1.2) brightness(1.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 40px var(--primary),
+                    0 0 80px rgba(15, 255, 80, 0.4),
+                    inset 0 0 30px rgba(15, 255, 80, 0.2);
+            }
+            50% {
+                box-shadow: 
+                    0 0 60px var(--primary),
+                    0 0 120px rgba(15, 255, 80, 0.6),
+                    inset 0 0 40px rgba(15, 255, 80, 0.3);
+            }
+        }
+
+        .hex-grid {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 350px;
+            height: 350px;
+            pointer-events: none;
+        }
+
+        .hex {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--primary);
+            opacity: 0.3;
+            animation: hexRotate 20s linear infinite;
+        }
+
+        @keyframes hexRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 2px solid;
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            transition: left 0.4s;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            left: 0;
+        }
+
+        .btn-primary:hover {
+            color: var(--bg-darker);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .btn-secondary {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary);
+            transition: left 0.4s;
+            z-index: -1;
+        }
+
+        .btn-secondary:hover::before {
+            left: 0;
+        }
+
+        .btn-secondary:hover {
+            color: var(--bg-darker);
+            box-shadow: 0 0 20px var(--secondary);
+        }
+
+        /* About Section */
+        .section {
+            position: relative;
+            padding: 6rem 5%;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--purple), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            filter: drop-shadow(0 0 20px rgba(15, 255, 80, 0.3));
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary), var(--accent));
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(15, 255, 80, 0.5);
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .terminal {
+            background: linear-gradient(135deg, rgba(13, 17, 23, 0.95), rgba(1, 4, 9, 0.95));
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 
+                0 10px 50px rgba(15, 255, 80, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .terminal-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-btn.close { background: #ff5f56; }
+        .terminal-btn.minimize { background: #ffbd2e; }
+        .terminal-btn.maximize { background: #27c93f; }
+
+        .terminal-content {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .terminal-line {
+            margin: 0.5rem 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .terminal-line::before {
+            content: '> ';
+            color: var(--secondary);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, var(--bg-card), rgba(15, 255, 80, 0.03));
+            border: 2px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideInUp 0.6s ease;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(15, 255, 80, 0.15),
+                transparent
+            );
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .skill-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--purple), var(--secondary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .skill-card:hover::after {
+            opacity: 1;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 
+                0 20px 60px rgba(15, 255, 80, 0.2),
+                0 0 0 1px var(--primary);
+            border-color: var(--primary);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .skill-description {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* Projects Section */
+        .projects-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-subtle);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            animation: scaleIn 0.6s ease;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(135deg, var(--primary), var(--purple), var(--secondary));
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.5s;
+            z-index: -1;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .project-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 
+                0 25px 80px rgba(15, 255, 80, 0.25),
+                0 0 0 1px var(--primary);
+            border-color: transparent;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: brightness(0.7) contrast(1.2);
+            transition: all 0.4s;
+        }
+
+        .project-card:hover .project-image {
+            filter: brightness(1) contrast(1.3);
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, rgba(15, 255, 80, 0.1), rgba(178, 75, 243, 0.1));
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            color: var(--primary);
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tech-tag:hover {
+            background: var(--primary);
+            color: var(--bg-darker);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.8rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border-subtle);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideInLeft 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(15, 255, 80, 0.05), rgba(178, 75, 243, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .contact-item:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .contact-item:hover {
+            transform: translateX(15px) scale(1.02);
+            box-shadow: 
+                0 10px 40px rgba(15, 255, 80, 0.2),
+                0 0 0 1px var(--primary);
+            border-color: var(--primary);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .contact-text h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-text p {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .contact-text a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-text a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: var(--bg-darker);
+            transform: rotate(360deg) scale(1.2);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        /* Blog Section */
+        .blog-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .blog-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(15, 255, 80, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .blog-card:hover::after {
+            left: 100%;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 
+                0 15px 50px rgba(15, 255, 80, 0.2),
+                0 0 0 1px var(--primary);
+            border-color: var(--primary);
+        }
+
+        .blog-date {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .blog-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .blog-excerpt {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--primary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .read-more::after {
+            content: ' →';
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .read-more:hover::after {
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            background: var(--bg-darker);
+            border-top: 2px solid var(--primary);
+            box-shadow: 0 -10px 50px rgba(15, 255, 80, 0.1);
+            padding: 3rem 5%;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-family: 'Share Tech Mono', monospace;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            text-shadow: var(--glow-green);
+        }
+
+        .copyright {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            nav {
+                padding: 1rem 4%;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(1, 4, 9, 0.98);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2.5rem;
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                backdrop-filter: blur(30px) saturate(180%);
+                border-left: 2px solid var(--primary);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+                padding: 0.5rem 0;
+            }
+
+            .mobile-menu {
+                display: flex;
+                z-index: 10;
+            }
+
+            .mobile-menu.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+
+            .mobile-menu.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .mobile-menu.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+            }
+
+            .hero {
+                padding: 120px 4% 60px;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .projects-container,
+            .skills-grid,
+            .certificates-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+
+            .section {
+                padding: 5rem 4%;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+                margin-bottom: 2.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 0.8rem 4%;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+                letter-spacing: 2px;
+            }
+
+            .theme-toggle {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            .mobile-menu span {
+                width: 22px;
+                height: 2.5px;
+            }
+
+            .hero {
+                padding: 100px 4% 40px;
+            }
+
+            .section {
+                padding: 4rem 4%;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .glitch-text {
+                font-size: 2.2rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .typing-text {
+                font-size: 0.9rem;
+                margin-bottom: 2rem;
+                white-space: normal;
+                border-right: none;
+            }
+
+            .profile-container {
+                width: 180px;
+                height: 180px;
+                margin: 2rem auto;
+            }
+
+            .btn {
+                padding: 0.9rem 2rem;
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+            }
+
+            .about-text {
+                font-size: 1.1rem;
+            }
+
+            .skill-card,
+            .project-card,
+            .blog-card,
+            .certificate-card {
+                padding: 1.8rem;
+            }
+
+            .skill-icon {
+                font-size: 2.5rem;
+            }
+
+            .skill-title,
+            .project-title,
+            .blog-title,
+            .cert-title {
+                font-size: 1.3rem;
+            }
+
+            .terminal {
+                padding: 1.2rem;
+            }
+
+            .terminal-content {
+                font-size: 0.8rem;
+            }
+
+            .contact-item {
+                padding: 1.5rem;
+                gap: 1.2rem;
+            }
+
+            .contact-icon {
+                font-size: 1.8rem;
+            }
+
+            .contact-text h3 {
+                font-size: 1.1rem;
+            }
+
+            .contact-text p {
+                font-size: 0.95rem;
+            }
+
+            .social-link {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .glitch-text {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .profile-container {
+                width: 150px;
+                height: 150px;
+            }
+
+            .hero {
+                padding: 90px 4% 30px;
+            }
+
+            .section {
+                padding: 3rem 4%;
+            }
+        }
+
+        /* Certificates Section */
+        .certificates-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .certificate-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .certificate-card::before {
+            content: '🏆';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            font-size: 6rem;
+            opacity: 0.05;
+            filter: grayscale(1);
+        }
+
+        .certificate-card::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(135deg, var(--primary), var(--purple), var(--accent));
+            border-radius: 16px;
+            opacity: 0;
+            transition: opacity 0.5s;
+            z-index: -1;
+        }
+
+        .certificate-card:hover::after {
+            opacity: 1;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 
+                0 20px 60px rgba(15, 255, 80, 0.25),
+                0 0 0 1px var(--primary);
+            border-color: transparent;
+        }
+
+        .cert-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-issuer {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            color: var(--text-dim);
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            z-index: 9999;
+            transition: width 0.1s;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+            box-shadow: var(--glow-green);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Matrix Background -->
+    <canvas id="matrix-canvas"></canvas>
+    <div class="scanline"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">MOVREX</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle">◐ Mode</button>
+        <div class="mobile-menu" id="mobileMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="profile-container">
+                <img src="images/profile.jpg" alt="Movrex Profile" class="profile-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22250%22 height=%22250%22%3E%3Crect fill=%22%230a0e27%22 width=%22250%22 height=%22250%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Orbitron%22 font-size=%2260%22 fill=%22%2300ff41%22%3EMX%3C/text%3E%3C/svg%3E'">
+                <div class="hex-grid">
+                    <div class="hex" style="top: 0; left: 50%; transform: translate(-50%, 0) rotate(0deg);"></div>
+                    <div class="hex" style="top: 50%; left: 0; transform: translate(0, -50%) rotate(60deg);"></div>
+                    <div class="hex" style="top: 50%; right: 0; transform: translate(0, -50%) rotate(120deg);"></div>
+                </div>
+            </div>
+            
+            <h1 class="glitch-text">MOVREX</h1>
+            <p class="subtitle">Elite Hacker & Security Specialist</p>
+            <div class="typing-text">$ Studentlikdan Hackerlikgacha &gt; Penetration Expert</div>
+            
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Bog'lanish</a>
+                <a href="#projects" class="btn btn-secondary">Loyihalarim</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div style="width: 100%;">
+            <h2 class="section-title">Men Haqimda</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        Salom! Men <span class="highlight">Movrex</span> - kiberxavfsizlik va etik hacking sohasida 
+                        ixtisoslashgan mutaxassis. Oddiy student sifatida boshlab, o'zimni zamonaviy kiberxavfsizlik 
+                        dunyosining eng murakkab qirralarini o'rganishga bag'ishladim.
+                    </p>
+                    <p>
+                        Mening asosiy yo'nalishim - <span class="highlight">penetration testing</span>, 
+                        <span class="highlight">vulnerability assessment</span>, va 
+                        <span class="highlight">secure code development</span>. Men zaif tomonlarni topish va 
+                        ularni bartaraf etish uchun eng so'nggi texnologiyalar va usullardan foydalanaman.
+                    </p>
+                    <p>
+                        Har bir tizimda zaiflik bor - mening vazifam ularni topish va tuzatish. Men faqat 
+                        buzmayman, balki himoya qilaman va mustahkamlayman. Etik hacking orqali kompaniyalar 
+                        va shaxslarning xavfsizligini ta'minlashga yordam beraman.
+                    </p>
+                </div>
+                
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-btn close"></div>
+                        <div class="terminal-btn minimize"></div>
+                        <div class="terminal-btn maximize"></div>
+                    </div>
+                    <div class="terminal-content">
+                        <div class="terminal-line">movrex@kali:~$ whoami</div>
+                        <div class="terminal-line" style="animation-delay: 0.5s;">Elite Security Specialist</div>
+                        <div class="terminal-line" style="animation-delay: 1s;">movrex@kali:~$ cat skills.txt</div>
+                        <div class="terminal-line" style="animation-delay: 1.5s;">✓ Penetration Testing</div>
+                        <div class="terminal-line" style="animation-delay: 2s;">✓ Web Security Audit</div>
+                        <div class="terminal-line" style="animation-delay: 2.5s;">✓ Network Security</div>
+                        <div class="terminal-line" style="animation-delay: 3s;">✓ Reverse Engineering</div>
+                        <div class="terminal-line" style="animation-delay: 3.5s;">✓ Social Engineering</div>
+                        <div class="terminal-line" style="animation-delay: 4s;">movrex@kali:~$ sudo access_granted</div>
+                        <div class="terminal-line" style="animation-delay: 4.5s; color: #00ff41;">SYSTEM BREACHED ✓</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <div style="width: 100%;">
+            <h2 class="section-title">Mutaxassislik</h2>
+            <div class="skills-grid">
+                <div class="skill-card" style="animation-delay: 0.1s;">
+                    <div class="skill-icon">🤖</div>
+                    <h3 class="skill-title">Bot Yaratish</h3>
+                    <p class="skill-description">
+                        Telegram, Discord va boshqa platformalar uchun professional va zamonaviy 
+                        botlar yaratish. AI integratsiyasi va avtomatlashtirish.
+                    </p>
+                </div>
+
+                <div class="skill-card" style="animation-delay: 0.2s;">
+                    <div class="skill-icon">🔓</div>
+                    <h3 class="skill-title">Penetration Testing</h3>
+                    <p class="skill-description">
+                        Tizimlar va ilovalarning xavfsizlik zaifliklarini topish va test qilish. 
+                        OWASP Top 10 va ilg'or hacking texnikalarini qo'llash.
+                    </p>
+                </div>
+
+                <div class="skill-card" style="animation-delay: 0.3s;">
+                    <div class="skill-icon">🌐</div>
+                    <h3 class="skill-title">Web Development</h3>
+                    <p class="skill-description">
+                        Zamonaviy va xavfsiz web saytlar, ilovalar va API larni yaratish. 
+                        Full-stack development va secure coding practices.
+                    </p>
+                </div>
+
+                <div class="skill-card" style="animation-delay: 0.4s;">
+                    <div class="skill-icon">🛡️</div>
+                    <h3 class="skill-title">System Security</h3>
+                    <p class="skill-description">
+                        Har qanday tizimni buzish va himoya qilish. Network security, 
+                        firewall configuration va intrusion detection systems.
+                    </p>
+                </div>
+
+                <div class="skill-card" style="animation-delay: 0.5s;">
+                    <div class="skill-icon">📱</div>
+                    <p class="skill-title">Mobile Hacking</h3>
+                    <p class="skill-description">
+                        Android va iOS ilovalarning xavfsizligini tekshirish va zaifliklarni 
+                        aniqlash. Reverse engineering va malware analysis.
+                    </p>
+                </div>
+
+                <div class="skill-card" style="animation-delay: 0.6s;">
+                    <div class="skill-icon">🎯</div>
+                    <h3 class="skill-title">Social Engineering</h3>
+                    <p class="skill-description">
+                        Inson psixologiyasi orqali xavfsizlik testlari. Phishing campaigns, 
+                        awareness training va security culture building.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div style="width: 100%;">
+            <h2 class="section-title">Loyihalar</h2>
+            <div class="projects-container">
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800" alt="Project 1" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Advanced Telegram Bot Framework</h3>
+                        <p class="project-description">
+                            Ko'p funksional Telegram bot yaratish uchun professional framework. 
+                            AI integratsiyasi, payment systems va keng database qo'llab-quvvatlash.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Aiogram</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">Redis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800" alt="Project 2" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Enterprise Security Scanner</h3>
+                        <p class="project-description">
+                            Korporativ tarmoqlar uchun avtomatlashtirilgan vulnerability scanner. 
+                            Real-time monitoring va detailed reporting bilan.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Nmap</span>
+                            <span class="tech-tag">Metasploit</span>
+                            <span class="tech-tag">Docker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800" alt="Project 3" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Secure E-Commerce Platform</h3>
+                        <p class="project-description">
+                            Yuqori xavfsizlik standartlariga ega bo'lgan to'liq e-commerce platforma. 
+                            Encryption, secure payment va fraud detection systems.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">Stripe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800" alt="Project 4" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">AI-Powered Malware Detector</h3>
+                        <p class="project-description">
+                            Machine Learning asosida malware va zararli dasturlarni aniqlash tizimi. 
+                            Real-time analysis va behavioral detection.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">TensorFlow</span>
+                            <span class="tech-tag">Scikit-learn</span>
+                            <span class="tech-tag">Pandas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=800" alt="Project 5" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Encrypted Messaging App</h3>
+                        <p class="project-description">
+                            End-to-end encryption bilan xavfsiz messaging ilovasi. Zero-knowledge 
+                            architecture va military-grade encryption.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Flutter</span>
+                            <span class="tech-tag">WebRTC</span>
+                            <span class="tech-tag">AES-256</span>
+                            <span class="tech-tag">Firebase</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800" alt="Project 6" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Blockchain Security Audit Tool</h3>
+                        <p class="project-description">
+                            Smart contract va blockchain tizimlarini xavfsizlik nuqtai nazaridan 
+                            tekshirish va audit qilish uchun tool.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Solidity</span>
+                            <span class="tech-tag">Web3.js</span>
+                            <span class="tech-tag">Truffle</span>
+                            <span class="tech-tag">Ganache</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section class="section" id="certificates">
+        <div style="width: 100%;">
+            <h2 class="section-title">Sertifikatlar</h2>
+            <div class="certificates-grid">
+                <div class="certificate-card" style="animation-delay: 0.1s;">
+                    <h3 class="cert-title">Certified Ethical Hacker (CEH)</h3>
+                    <p class="cert-issuer">EC-Council International</p>
+                </div>
+
+                <div class="certificate-card" style="animation-delay: 0.2s;">
+                    <h3 class="cert-title">Offensive Security Certified Professional (OSCP)</h3>
+                    <p class="cert-issuer">Offensive Security</p>
+                </div>
+
+                <div class="certificate-card" style="animation-delay: 0.3s;">
+                    <h3 class="cert-title">CompTIA Security+</h3>
+                    <p class="cert-issuer">CompTIA</p>
+                </div>
+
+                <div class="certificate-card" style="animation-delay: 0.4s;">
+                    <h3 class="cert-title">GIAC Penetration Tester (GPEN)</h3>
+                    <p class="cert-issuer">SANS Institute</p>
+                </div>
+
+                <div class="certificate-card" style="animation-delay: 0.5s;">
+                    <h3 class="cert-title">Certified Information Systems Security Professional (CISSP)</h3>
+                    <p class="cert-issuer">ISC²</p>
+                </div>
+
+                <div class="certificate-card" style="animation-delay: 0.6s;">
+                    <h3 class="cert-title">eLearnSecurity Mobile Application Penetration Tester (eMAPT)</h3>
+                    <p class="cert-issuer">eLearnSecurity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="section" id="blog">
+        <div style="width: 100%;">
+            <h2 class="section-title">Blog</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <p class="blog-date">12 Fevral 2026</p>
+                    <h3 class="blog-title">Zero-Day Zaifliklarini Topish San'ati</h3>
+                    <p class="blog-excerpt">
+                        Zero-day zaifliklarini qanday qilib topish va ulardan himoyalanish haqida 
+                        batafsil qo'llanma. Real case study va praktik misollar bilan.
+                    </p>
+                    <a href="#" class="read-more">Davomini O'qish</a>
+                </div>
+
+                <div class="blog-card">
+                    <p class="blog-date">08 Fevral 2026</p>
+                    <h3 class="blog-title">AI va Machine Learning Cybersecurity da</h3>
+                    <p class="blog-excerpt">
+                        Sun'iy intellekt va machine learning texnologiyalarining kiberxavfsizlikda 
+                        qo'llanilishi va kelajak istiqbollari.
+                    </p>
+                    <a href="#" class="read-more">Davomini O'qish</a>
+                </div>
+
+                <div class="blog-card">
+                    <p class="blog-date">05 Fevral 2026</p>
+                    <h3 class="blog-title">Web3 va Blockchain Security</h3>
+                    <p class="blog-excerpt">
+                        Decentralized texnologiyalar va smart contractlarning xavfsizligi. 
+                        DeFi platformalarida tez-tez uchraydigan xatolar.
+                    </p>
+                    <a href="#" class="read-more">Davomini O'qish</a>
+                </div>
+
+                <div class="blog-card">
+                    <p class="blog-date">01 Fevral 2026</p>
+                    <h3 class="blog-title">Advanced Social Engineering Texnikalari</h3>
+                    <p class="blog-excerpt">
+                        Inson psixologiyasini o'rganish orqali security awareness oshirish. 
+                        Real phishing campaigns va himoya usullari.
+                    </p>
+                    <a href="#" class="read-more">Davomini O'qish</a>
+                </div>
+
+                <div class="blog-card">
+                    <p class="blog-date">28 Yanvar 2026</p>
+                    <h3 class="blog-title">Reverse Engineering Asoslari</h3>
+                    <p class="blog-excerpt">
+                        Binary analysis, malware reverse engineering va code decompilation 
+                        texnikalari haqida to'liq qo'llanma.
+                    </p>
+                    <a href="#" class="read-more">Davomini O'qish</a>
+                </div>
+
+                <div class="blog-card">
+                    <p class="blog-date">25 Yanvar 2026</p>
+                    <h3 class="blog-title">Mobile Security: Android vs iOS</h3>
+                    <p class="blog-excerpt">
+                        Android va iOS platformalarining xavfsizlik farqlari. Mobile app 
+                        penetration testing va vulnerability assessment.
+                    </p>
+                    <a href="#" class="read-more">Davomini O'qish</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div style="width: 100%;">
+            <h2 class="section-title">Bog'lanish</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-text">
+                            <h3>Email</h3>
+                            <p><a href="/cdn-cgi/l/email-protection#93fefce5e1f6ebd3f4fef2faffbdf0fcfe"><span class="__cf_email__" data-cfemail="375a584145524f77505a565e5b1954585a">[email&#160;protected]</span></a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-text">
+                            <h3>Telefon</h3>
+                            <p><a href="tel:+998992166676">+998 99 216 66 76</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-text">
+                            <h3>Telegram</h3>
+                            <p><a href="https://t.me/oldhakker" target="_blank">@oldhakker</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h3>Manzil</h3>
+                            <p>Tashkent, Uzbekistan</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://t.me/oldhakker" target="_blank" class="social-link" title="Telegram">📱</a>
+                        <a href="https://github.com/movrex" target="_blank" class="social-link" title="GitHub">💻</a>
+                        <a href="https://linkedin.com/in/movrex" target="_blank" class="social-link" title="LinkedIn">💼</a>
+                        <a href="#" class="social-link" title="Download CV">📄</a>
+                    </div>
+                </div>
+
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-btn close"></div>
+                        <div class="terminal-btn minimize"></div>
+                        <div class="terminal-btn maximize"></div>
+                    </div>
+                    <div class="terminal-content">
+                        <div class="terminal-line">movrex@contact:~$ echo "Aloqa ma'lumotlari"</div>
+                        <div class="terminal-line" style="animation-delay: 0.5s;">━━━━━━━━━━━━━━━━━━━━━━</div>
+                        <div class="terminal-line" style="animation-delay: 1s;">📧 Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="563b392024332e16313b373f3a7835393b">[email&#160;protected]</a></div>
+                        <div class="terminal-line" style="animation-delay: 1.5s;">📱 Phone: +998 99 216 66 76</div>
+                        <div class="terminal-line" style="animation-delay: 2s;">💬 Telegram: @oldhakker</div>
+                        <div class="terminal-line" style="animation-delay: 2.5s;">🌐 Location: Tashkent, UZ</div>
+                        <div class="terminal-line" style="animation-delay: 3s;">━━━━━━━━━━━━━━━━━━━━━━</div>
+                        <div class="terminal-line" style="animation-delay: 3.5s;">movrex@contact:~$ status</div>
+                        <div class="terminal-line" style="animation-delay: 4s; color: #00ff41;">✓ Available for projects</div>
+                        <div class="terminal-line" style="animation-delay: 4.5s; color: #00ff41;">✓ Open for collaboration</div>
+                        <div class="terminal-line" style="animation-delay: 5s;">movrex@contact:~$ _</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">© 2026 MOVREX - Elite Hacker & Security Specialist</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p class="copyright">Barcha huquqlar himoyalangan | Made with 💚 by Movrex</p>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Matrix Rain Effect
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+        const matrixChars = matrix.split("");
+
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 8, 17, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff41';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-card, .project-card, .blog-card, .certificate-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Typing effect enhancement
+        const typingText = document.querySelector('.typing-text');
+        if (typingText) {
+            const originalText = typingText.textContent;
+            typingText.textContent = '';
+            typingText.style.width = '0';
+            
+            setTimeout(() => {
+                let i = 0;
+                const typeWriter = setInterval(() => {
+                    if (i < originalText.length) {
+                        typingText.textContent += originalText.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(typeWriter);
+                        typingText.style.width = '100%';
+                    }
+                }, 100);
+            }, 1000);
+        }
+
+        // Add parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = 1 - scrolled / 600;
+            }
+        });
+
+        // Add hover effect to hex grid
+        const profileContainer = document.querySelector('.profile-container');
+        if (profileContainer) {
+            profileContainer.addEventListener('mousemove', (e) => {
+                const rect = profileContainer.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+
+                profileContainer.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+        }
+    </script>
+</body>
